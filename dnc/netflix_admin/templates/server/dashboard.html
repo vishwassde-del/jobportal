@@ -1,0 +1,48 @@
+{% extends 'admin/base.html' %}
+
+{% block content %}
+
+<h2>Welcome, {{ admin.username }}</h2>
+
+<hr>
+
+<h3>Pending Subscription Applications</h3>
+
+{% if pending_apps %}
+    {% for app in pending_apps %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+            <p><strong>Client:</strong> {{ app.client.username }}</p>
+            <p><strong>Plan:</strong> {{ app.plan.name }}</p>
+            <p><strong>Applied On:</strong> {{ app.applied_on }}</p>
+
+            <a href="{% url 'approve_application' app.id %}">
+                <button>Approve</button>
+            </a>
+            <a href="{% url 'reject_application' app.id %}">
+                <button>Reject</button>
+            </a>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No pending applications.</p>
+{% endif %}
+
+<hr>
+
+<h3>Audit Log (Approvals / Rejections)</h3>
+
+{% if approvals %}
+    {% for audit in approvals %}
+        <div style="border:1px solid #eee; padding:5px; margin:5px 0;">
+            <p><strong>Client:</strong> {{ audit.application.client.username }}</p>
+            <p><strong>Plan:</strong> {{ audit.application.plan.name }}</p>
+            <p><strong>Status:</strong> {{ audit.application.status }}</p>
+            <p><strong>Approved / Rejected By:</strong> {{ audit.approved_by.username }}</p>
+            <p><strong>Remarks:</strong> {{ audit.remarks }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No audit records yet.</p>
+{% endif %}
+
+{% endblock %}

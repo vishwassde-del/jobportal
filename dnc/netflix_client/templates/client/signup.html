@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Client Signup</title>
+</head>
+<body>
+
+<h2>Signup</h2>
+
+{% if error %}
+<p>{{ error }}</p>
+{% endif %}
+
+{% if messages %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Username"><br><br>
+    <input type="email" name="email" placeholder="Email"><br><br>
+    <input type="password" name="password" placeholder="Password"><br><br>
+    <button type="submit">Signup</button>
+</form>
+
+<a href="{% url 'client_login' %}">Already have an account?</a>
+
+</body>
+</html>

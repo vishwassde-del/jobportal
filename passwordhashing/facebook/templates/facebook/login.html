@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', 'Segoe UI', sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #0f2027, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Neon glow animation */
+@keyframes neonGlow {
+    0% { box-shadow: 0 0 10px #00fff0, 0 0 20px #00fff0; }
+    50% { box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
+    100% { box-shadow: 0 0 10px #00fff0, 0 0 20px #00fff0; }
+}
+
+/* Login Card */
+center {
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #00fff0;
+    border-radius: 12px;
+    padding: 40px;
+    width: 340px;
+    animation: neonGlow 3s infinite;
+}
+
+/* Title */
+h2 {
+    color: #00fff0;
+    text-shadow: 0 0 10px #00fff0, 0 0 25px #00fff0;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    background: transparent;
+    border: 2px solid #ff00ff;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    text-shadow: 0 0 5px #fff;
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+input:focus {
+    outline: none;
+    border-color: #00fff0;
+    box-shadow: 0 0 10px #00fff0;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #ff00ff, #00fff0);
+    border: none;
+    border-radius: 6px;
+    color: #000;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    box-shadow: 0 0 15px #00fff0, 0 0 30px #ff00ff;
+    transform: scale(1.05);
+}
+
+/* Cyber scan lines */
+body::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.03),
+        rgba(255,255,255,0.03) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    pointer-events: none;
+}
+
+</style>
+</head>
+<body>
+    <center>
+        <h2>LOGIN PAGE</h2><br>
+        <form action="" method="post">
+             {% csrf_token %}
+            <input type="text" placeholder="enter name" name="username" required><br><br>
+            <input type="text"placeholder='enter password' name="password" required><br><br>
+            <button>Login</button>
+        </form>
+    </center>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{% extends 'client/base.html' %}
+
+{% block content %}
+
+<h2>Welcome, {{ user.username }}</h2>
+
+{% if active_sub %}
+    <p><strong>Active Plan:</strong> {{ active_sub.plan.name }}</p>
+    <p>Valid till: {{ active_sub.end_date }}</p>
+{% elif pending_app %}
+    <p>Your subscription request is pending approval.</p>
+{% else %}
+    <p>No active subscription.</p>
+{% endif %}
+
+<hr>
+
+<h3 id="plans">Available Plans</h3>
+
+{% for plan in plans %}
+    <div>
+        <h4>{{ plan.name }}</h4>
+        <p>Price: {{ plan.price }}</p>
+        <p>Duration: {{ plan.duration_days }} days</p>
+
+        {% if not active_sub and not pending_app %}
+            <a href="{% url 'apply_subscription' plan.id %}">
+                <button>Subscribe</button>
+            </a>
+        {% else %}
+            <button disabled>Not Available</button>
+        {% endif %}
+    </div>
+    <hr>
+{% endfor %}
+
+{% endblock %}

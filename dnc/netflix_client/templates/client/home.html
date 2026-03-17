@@ -1,0 +1,21 @@
+{% extends 'client/base.html' %}
+
+{% block content %}
+<h2>Welcome, {{ user.username }}</h2>
+
+<hr>
+
+<div>
+    <a href="{% url 'client_dashboard' %}">
+        <button>Subscriptions</button>
+    </a>
+</div>
+
+<br>
+
+<div>
+    <a href="{% url 'client_logout' %}">
+        <button>Logout</button>
+    </a>
+</div>
+{% endblock %}

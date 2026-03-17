@@ -1,0 +1,16 @@
+{% extends 'client/base.html' %}
+
+{% block content %}
+
+<h2>Apply for Subscription</h2>
+
+<p>Plan: {{ plan.name }}</p>
+<p>Price: {{ plan.price }}</p>
+<p>Duration: {{ plan.duration_days }} days</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Application</button>
+</form>
+
+{% endblock %}

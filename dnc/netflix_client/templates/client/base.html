@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netflix Client</title>
+</head>
+<body>
+<nav>
+    <a href="{% url 'client_home' %}">Home</a>
+    <a href="{% url 'client_dashboard' %}">Subscriptions</a>
+    <a href="{% url 'client_logout' %}">Logout</a>
+</nav>
+<hr>
+
+{% if messages %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+{% endif %}
+
+{% block content %}{% endblock %}
+
+</body>
+</html>
